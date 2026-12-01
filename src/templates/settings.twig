@@ -1,0 +1,98 @@
+{% import "_includes/forms" as forms %}
+
+{{ forms.lightswitchField({
+  label: 'Enable Cookie Consent Banner',
+  instructions: 'Display the WCAG 2.2 AA GDPR consent banner on site requests.',
+  id: 'enabled',
+  name: 'enabled',
+  on: settings.enabled
+}) }}
+
+{{ forms.selectField({
+  label: 'Banner Layout',
+  id: 'layout',
+  name: 'layout',
+  value: settings.layout,
+  options: [
+    { label: 'Full-Width Bottom Bar', value: 'bar' },
+    { label: 'Floating Corner Card', value: 'card' },
+    { label: 'Centered Modal', value: 'modal' }
+  ]
+}) }}
+
+{{ forms.selectField({
+  label: 'Banner Theme (WCAG 2.2 AA/AAA Contrast)',
+  id: 'bannerTheme',
+  name: 'bannerTheme',
+  value: settings.bannerTheme,
+  options: [
+    { label: 'Dark Slate (#0f172a / #f8fafc)', value: 'dark' },
+    { label: 'Crisp Light (#ffffff / #0f172a)', value: 'light' }
+  ]
+}) }}
+
+{{ forms.lightswitchField({
+  label: 'Google Consent Mode v2 (Default Denied)',
+  instructions: 'Emits default denied signals before gtag / Google Tag Manager loads.',
+  id: 'enableGcmV2',
+  name: 'enableGcmV2',
+  on: settings.enableGcmV2
+}) }}
+
+{{ forms.textField({
+  label: 'Banner Title',
+  id: 'bannerTitle',
+  name: 'bannerTitle',
+  value: settings.bannerTitle
+}) }}
+
+{{ forms.textareaField({
+  label: 'Banner Description',
+  id: 'bannerText',
+  name: 'bannerText',
+  rows: 3,
+  value: settings.bannerText
+}) }}
+
+{{ forms.textField({
+  label: 'Privacy Policy URL',
+  id: 'privacyUrl',
+  name: 'privacyUrl',
+  value: settings.privacyUrl
+}) }}
+
+{{ forms.textField({
+  label: 'Policy Version',
+  instructions: 'Increment to re-prompt visitors when your privacy policy changes.',
+  id: 'policyVersion',
+  name: 'policyVersion',
+  value: settings.policyVersion
+}) }}
+
+<hr />
+<h2>Script Blocker &amp; GDPR Audit Ledger</h2>
+
+{{ forms.lightswitchField({
+  label: 'Automatic Prior Script Blocker',
+  instructions: 'Rewrites matching tracking scripts to type="text/plain" until visitor grants consent.',
+  id: 'enableScriptBlocker',
+  name: 'enableScriptBlocker',
+  on: settings.enableScriptBlocker
+}) }}
+
+{{ forms.textareaField({
+  label: 'Blocked Script Domain Patterns',
+  instructions: 'One category|pattern per line (e.g. analytics|googletagmanager.com, marketing|connect.facebook.net).',
+  id: 'blockedPatterns',
+  name: 'blockedPatterns',
+  rows: 4,
+  value: settings.blockedPatterns
+}) }}
+
+{{ forms.lightswitchField({
+  label: 'SHA-256 GDPR Consent Audit Ledger',
+  instructions: 'Store anonymized cryptographic consent proof in Craft DB with 1-click CSV export.',
+  id: 'enableAuditLog',
+  name: 'enableAuditLog',
+  on: settings.enableAuditLog
+}) }}

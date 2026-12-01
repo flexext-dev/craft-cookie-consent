@@ -1,0 +1,57 @@
+{
+  "name": "flexext/craft-cookie-consent",
+  "description": "Native GDPR Cookie Banner, Google Consent Mode v2, Prior Script Blocker, and SHA-256 Consent Audit Ledger for Craft CMS 4 & 5 - zero jQuery, zero SaaS fees.",
+  "type": "craft-plugin",
+  "version": "1.0.2",
+  "keywords": [
+    "craftcms",
+    "craft-plugin",
+    "cookie-consent",
+    "gdpr",
+    "google-consent-mode",
+    "consent-mode-v2",
+    "privacy",
+    "cookies",
+    "script-blocker"
+  ],
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "FlexExt",
+      "homepage": "https://flexext.dev",
+      "email": "contact@flexext.dev"
+    }
+  ],
+  "support": {
+    "email": "contact@flexext.dev",
+    "issues": "https://github.com/flexext-dev/craft-cookie-consent/issues",
+    "source": "https://github.com/flexext-dev/craft-cookie-consent",
+    "docs": "https://github.com/flexext-dev/craft-cookie-consent/blob/main/README.md"
+  },
+  "require": {
+    "php": "^8.1",
+    "craftcms/cms": "^4.5.0 || ^5.0.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "flexext\\cookieconsent\\": "src/"
+    }
+  },
+  "extra": {
+    "name": "Cookie Consent & Consent Mode v2",
+    "handle": "cookie-consent-gcm",
+    "developer": "FlexExt",
+    "developerUrl": "https://flexext.dev",
+    "documentationUrl": "https://github.com/flexext-dev/craft-cookie-consent/blob/main/README.md",
+    "changelogUrl": "https://raw.githubusercontent.com/flexext-dev/craft-cookie-consent/main/CHANGELOG.md",
+    "class": "flexext\\cookieconsent\\Plugin",
+    "hasCpSettings": true,
+    "hasCpSection": true
+  },
+  "config": {
+    "allow-plugins": {
+      "yiisoft/yii2-composer": true,
+      "craftcms/plugin-installer": true
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{% extends "_layouts/cp" %}
+{% set title = "Cookie Consent & Consent Mode v2" %}
+
+{% block content %}
+  <div class="pane">
+    <p>
+      <strong>Status:</strong> Active (Full Script Blocker + GDPR Audit Ledger)
+      &nbsp;&bull;&nbsp;
+      <a class="btn small" href="{{ cpUrl('settings/plugins/cookie-consent-gcm') }}">Plugin Settings</a>
+      {% if isPro %}
+        &nbsp;<a class="btn submit small" href="{{ cpUrl('cookie-consent-gcm/export-csv') }}">Export GDPR Audit CSV ({{ totalCount }})</a>
+      {% endif %}
+    </p>
+  </div>
+
+  {% if isPro %}
+    <h2>Recent Anonymized Consent Proof Entries ({{ totalCount }} total)</h2>
+    {% if logs|length %}
+      <table class="data fullwidth">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>SHA-256 Proof Hash</th>
+            <th>Policy</th>
+            <th>Preferences</th>
+            <th>Analytics</th>
+            <th>Marketing</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in logs %}
+            <tr>
+              <td>#{{ row.id }}</td>
+              <td><code>{{ row.consentHash|slice(0, 18) }}...</code></td>
+              <td>{{ row.policyVersion }}</td>
+              <td>{{ row.preferences ? 'Granted' : 'Denied' }}</td>
+              <td>{{ row.analytics ? 'Granted' : 'Denied' }}</td>
+              <td>{{ row.marketing ? 'Granted' : 'Denied' }}</td>
+              <td>{{ row.dateCreated }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No consent records logged yet. Records appear automatically as visitors interact with the storefront banner.</p>
+    {% endif %}
+  {% else %}
+    <div class="pane">
+      <h2>Upgrade to Pro Edition in Craft Plugin Store</h2>
+      <p>Your free Lite edition includes the WCAG 2.2 AA GDPR cookie banner, 4 granular categories, and Google Consent Mode v2. Upgrade to <strong>Pro</strong> directly in Craft Plugin Store to unlock automatic prior script blocking and the SHA-256 GDPR Audit Ledger with CSV export.</p>
+    </div>
+  {% endif %}
+{% endblock %}
